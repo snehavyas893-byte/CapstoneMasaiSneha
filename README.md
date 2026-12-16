@@ -2,7 +2,7 @@
 
 Capstone project on synthetic food-delivery data. No real Zomato data is used.
 
-**Status:** Part A and Part B Stage 1 (delivery-time model) are complete.
+**Status:** Part A and Part B Stages 1 and 2 (delivery time and cancellation risk) are complete.
 
 ## Reproduce
 Python 3.12. Run from the repository root.
@@ -12,6 +12,7 @@ pip install -r requirements.txt
 python data/generate_data.py                              # orders.csv rows: 12400
 PYTHONPATH=. python scripts/partA_clean_and_audit.py      # cleaned rows: 11960
 PYTHONPATH=. python scripts/partB_eta.py                  # FINAL lasso: test RMSE 4.919
+PYTHONPATH=. python scripts/partB_cancel.py               # threshold 0.10
 ```
 
 ## Data dictionary: orders.csv (raw, deliberately dirty)
