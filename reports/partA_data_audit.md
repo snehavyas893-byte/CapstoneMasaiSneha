@@ -59,7 +59,7 @@ Both left joins matched every row.
 
 ## NumPy check
 
-Maximum absolute difference from pandas: 0.00e+00 (percentage above 60), 1.07e-13 (5 by 3 matrix).
+Maximum absolute difference from pandas: 0.00e+00 (percentage above 60), 2.84e-14 (5 by 3 matrix).
 
 ## Exploratory analysis
 
