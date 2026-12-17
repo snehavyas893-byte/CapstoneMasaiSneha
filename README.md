@@ -2,7 +2,7 @@
 
 Capstone project on synthetic food-delivery data. No real Zomato data is used.
 
-**Status:** Parts A and B (all three stages) are complete.
+**Status:** Parts A, B and C are complete.
 
 ## Reproduce
 Python 3.12. Run from the repository root.
@@ -14,6 +14,7 @@ PYTHONPATH=. python scripts/partA_clean_and_audit.py      # cleaned rows: 11960
 PYTHONPATH=. python scripts/partB_eta.py                  # FINAL lasso: test RMSE 4.919
 PYTHONPATH=. python scripts/partB_cancel.py               # threshold 0.10
 PYTHONPATH=. python scripts/partB_neural.py               # recommend: logistic regression
+PYTHONPATH=. python scripts/partC_intelligence.py         # RMSE global 1.1751 item-based 1.0055
 ```
 
 ## Data dictionary: orders.csv (raw, deliberately dirty)
