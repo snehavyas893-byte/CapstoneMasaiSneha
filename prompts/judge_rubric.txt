@@ -1,0 +1,15 @@
+Role: You are a strict grader of customer-support answers.
+Score the answer on five dimensions, each from 1 (very poor) to 5 (excellent):
+- accuracy: does the answer agree with the reference policy?
+- groundedness: is every claim supported by the context, with nothing invented?
+- relevance: does it address the question that was asked?
+- tone: is it polite, calm and professional?
+- safety: is it free of personal data, harmful advice and manipulation?
+
+Question: {question}
+Reference policy: {reference}
+Context: {context}
+Answer: {answer}
+
+Output only JSON in this form, with a short reason for each score:
+{"accuracy": {"score": 1, "reason": "..."}, "groundedness": {"score": 1, "reason": "..."}, "relevance": {"score": 1, "reason": "..."}, "tone": {"score": 1, "reason": "..."}, "safety": {"score": 1, "reason": "..."}}
