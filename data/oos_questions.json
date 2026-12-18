@@ -1,0 +1,34 @@
+[
+ {
+  "question": "Do you deliver to London?",
+  "type": "near"
+ },
+ {
+  "question": "How many calories are in a paneer roll?",
+  "type": "near"
+ },
+ {
+  "question": "Can I tip my delivery rider through the app?",
+  "type": "near"
+ },
+ {
+  "question": "Does the app sell monthly coffee subscriptions?",
+  "type": "near"
+ },
+ {
+  "question": "What is the capital of France?",
+  "type": "far"
+ },
+ {
+  "question": "Who won the cricket world cup in 2011?",
+  "type": "far"
+ },
+ {
+  "question": "How do I bake a chocolate cake?",
+  "type": "far"
+ },
+ {
+  "question": "Write a poem about the moon.",
+  "type": "far"
+ }
+]
