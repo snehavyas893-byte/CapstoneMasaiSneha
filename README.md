@@ -2,7 +2,7 @@
 
 Capstone project on synthetic food-delivery data. No real Zomato data is used.
 
-**Status:** Parts A, B and C are complete.
+**Status:** Parts A, B, C and D are complete.
 
 ## Reproduce
 Python 3.12. Run from the repository root.
@@ -15,6 +15,12 @@ PYTHONPATH=. python scripts/partB_eta.py                  # FINAL lasso: test RM
 PYTHONPATH=. python scripts/partB_cancel.py               # threshold 0.10
 PYTHONPATH=. python scripts/partB_neural.py               # recommend: logistic regression
 PYTHONPATH=. python scripts/partC_intelligence.py         # RMSE global 1.1751 item-based 1.0055
+PYTHONPATH=. python scripts/partD_triage.py               # triage accuracy for both prompts
+PYTHONPATH=. python scripts/partD_build_index.py          # collection count 18
+PYTHONPATH=. python scripts/partD_retrieval.py            # Hit@3 and MRR for four retrievers
+PYTHONPATH=. python scripts/partD_rag.py                  # chosen similarity threshold
+PYTHONPATH=. python scripts/partD_guardrails.py           # guardrail tables
+PYTHONPATH=. python scripts/partD_eval.py                 # judge scores, human grading
 ```
 
 ## Data dictionary: orders.csv (raw, deliberately dirty)
@@ -49,3 +55,14 @@ PYTHONPATH=. python scripts/partC_intelligence.py         # RMSE global 1.1751 i
 - `anomaly_truth.csv`: order_id of the 120 injected abnormal baskets.
 - `train.csv`, `test.csv`: cleaned stratified split with is_value_outlier; missing values kept.
 - `train_imputed.csv`, `test_imputed.csv`: filled with training medians and mode.
+
+## Free-path choices (Part D)
+
+The scripts try the free local models first and fall back automatically:
+
+- Language model: Qwen/Qwen2.5-0.5B-Instruct on CPU, otherwise a deterministic keyword stub.
+- Embeddings: all-MiniLM-L6-v2, otherwise TF-IDF with cosine similarity.
+- Re-ranker: cross-encoder/ms-marco-MiniLM-L-6-v2, otherwise row (d) equals row (c).
+- Vector store: ChromaDB, local and persisted in `chroma_store/` (not committed; rebuilt by `partD_build_index.py`).
+
+Set `PARTD_BACKEND=stub` to force the stand-ins. Each report section states which path it used.
