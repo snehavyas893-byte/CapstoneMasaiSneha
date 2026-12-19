@@ -27,7 +27,7 @@ Every prediction writes one JSON line with timestamp, model version, endpoint, p
 
 | requests | P50 (ms) | P95 (ms) | P99 (ms) |
 |---|---|---|---|
-| 200 | 11.49 | 21.38 | 35.61 |
+| 200 | 11.58 | 19.82 | 23.44 |
 
 The P99 matters more than the average because a few very slow requests are hidden by the mean, yet those are the orders where a customer waits or a timeout fires.
 
@@ -164,7 +164,7 @@ Cost implication: in the low band the cost is the missed cancellations at INR 12
 <!-- section:git -->
 ## 7. Version control and README
 
-28 commits on 4 different days between 1 and 20 December 2026 (2026-12-08, 2026-12-16, 2026-12-17, 2026-12-18). Commit messages shorter than five words: 8.
+31 commits on 5 different days between 1 and 20 December 2026 (2026-12-08, 2026-12-16, 2026-12-17, 2026-12-18, 2026-12-19). Commit messages shorter than five words: 8.
 
 Code lives in modules under src/, app/, guardrails/ and mlops/, with one runnable script per step in scripts/. The README lists the reproduction commands in order, the free-path choices and how to run the API.
 

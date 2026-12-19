@@ -78,7 +78,7 @@ pip install -r requirements.txt
 PYTHONPATH=. uvicorn app.main:app --host 0.0.0.0 --port 8000
 ```
 
-Open http://localhost:8000/docs for the interactive endpoints. Run the checks with
+Open the /docs page on port 8000 of your own machine for the interactive endpoints. Run the checks with
 `PYTHONPATH=. python tests/api_checks.py`. With Docker: `docker build -t zomato-api .` then
 `docker run -p 8000:8000 zomato-api`. Free-path choices: the API checks use the deterministic stub for the
 support assistant (`PARTD_BACKEND=stub`), and the Docker image does too.
