@@ -2,7 +2,7 @@
 
 Capstone project on synthetic food-delivery data. No real Zomato data is used.
 
-**Status:** Parts A, B, C and D are complete.
+**Status:** All five parts (A to E) are built.
 
 ## Reproduce
 Python 3.12. Run from the repository root.
@@ -21,6 +21,10 @@ PYTHONPATH=. python scripts/partD_retrieval.py            # Hit@3 and MRR for fo
 PYTHONPATH=. python scripts/partD_rag.py                  # chosen similarity threshold
 PYTHONPATH=. python scripts/partD_guardrails.py           # guardrail tables
 PYTHONPATH=. python scripts/partD_eval.py                 # judge scores, human grading
+PYTHONPATH=. python scripts/partE_verify.py               # API checks, gates, latency, git history
+PYTHONPATH=. python scripts/partE_drift.py                # drift tables
+PYTHONPATH=. python scripts/partE_responsible_ai.py       # fairness, privacy, model cards, oversight
+PYTHONPATH=. python scripts/partE_docker_check.py         # Docker build and /health (or a stated alternative)
 ```
 
 ## Data dictionary: orders.csv (raw, deliberately dirty)
@@ -66,3 +70,15 @@ The scripts try the free local models first and fall back automatically:
 - Vector store: ChromaDB, local and persisted in `chroma_store/` (not committed; rebuilt by `partD_build_index.py`).
 
 Set `PARTD_BACKEND=stub` to force the stand-ins. Each report section states which path it used.
+
+## Run the API
+
+```bash
+pip install -r requirements.txt
+PYTHONPATH=. uvicorn app.main:app --host 0.0.0.0 --port 8000
+```
+
+Open http://localhost:8000/docs for the interactive endpoints. Run the checks with
+`PYTHONPATH=. python tests/api_checks.py`. With Docker: `docker build -t zomato-api .` then
+`docker run -p 8000:8000 zomato-api`. Free-path choices: the API checks use the deterministic stub for the
+support assistant (`PARTD_BACKEND=stub`), and the Docker image does too.
