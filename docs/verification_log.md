@@ -24,27 +24,27 @@ ALL CHECKS PASSED
 
 ```
 $ docker build -t zomato-api .
+#9 [4/5] RUN pip install --no-cache-dir -r requirements.txt
+#9 CACHED
+
 #10 [5/5] COPY . .
-#10 DONE 0.9s
+#10 CACHED
 
 #11 exporting to image
-#11 exporting layers
-#11 exporting layers 57.7s done
-#11 exporting manifest sha256:2fb93d8d538b1867c7017935575f00c16f681ac15510761868f8eb668b459807 0.0s done
-#11 exporting config sha256:a99465a6324f88b0a34a287af963cfad62b711e583c5bc05e914da34c3f01acf 0.0s done
-#11 exporting attestation manifest sha256:a2cf817964ceae181075bf5e3ebd6c4cd536ee182675fc20f6362ed011821b5b
-#11 exporting attestation manifest sha256:a2cf817964ceae181075bf5e3ebd6c4cd536ee182675fc20f6362ed011821b5b 0.0s done
-#11 exporting manifest list sha256:1425c95659b733f792b052a9cabbe4127bd68bbbe553515d723666a8988b2c56 0.0s done
-#11 naming to docker.io/library/zomato-api:latest 0.0s done
-#11 unpacking to docker.io/library/zomato-api:latest
-#11 unpacking to docker.io/library/zomato-api:latest 75.0s done
-#11 DONE 132.9s
+#11 exporting layers done
+#11 exporting manifest sha256:2fb93d8d538b1867c7017935575f00c16f681ac15510761868f8eb668b459807 done
+#11 exporting config sha256:a99465a6324f88b0a34a287af963cfad62b711e583c5bc05e914da34c3f01acf done
+#11 exporting attestation manifest sha256:d9ede915310a7c5e00f714cdf919853bcbf809209949a9e476b4f74922ba7f59 0.0s done
+#11 exporting manifest list sha256:7e3136cf25c497427dbb588959afd970a0f8724b7e6371f63edb1ecec1b62d73 0.0s done
+#11 naming to docker.io/library/zomato-api:latest done
+#11 unpacking to docker.io/library/zomato-api:latest 0.0s done
+#11 DONE 0.1s
 (exit status 0)
 ```
 
 ```
 $ docker run -d --name zomato-api-run -p 8000:8000 zomato-api
-d29d4562969a2341cbff5f7180e4a24d70e4d7195f780d708c7fbc20df369dcc
+1c203fc2a0fa512005105e364022ab691b64cbeed15e10f0da5a4d3c0dd63fba
 (exit status 0)
 ```
 
